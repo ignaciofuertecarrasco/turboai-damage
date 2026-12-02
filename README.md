@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <sub>Part of <a href="https://ignaciofuertecarrasco.github.io/cax-portfolio/"><b>One turbine vane, the whole CAX chain</b></a>: ten small open-source projects around one public turbine benchmark</sub><br>
-  <sub><a href="https://github.com/ignaciofuertecarrasco/TurboAI">CFD</a> · <a href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">viscous work</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">surrogates</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-shape-ml">shape ML</a> · <b>damage</b> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent">agent</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-thermomech">CAD → FEA → CAM</a> · <a href="https://github.com/ignaciofuertecarrasco/cax-components">components</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-incidence">incidence</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">neural operator</a></sub>
+  <sub>Part of <a href="https://ignaciofuertecarrasco.github.io/cax-portfolio/"><b>One turbine vane, the whole CAX chain</b></a>: twelve small open-source projects around one public turbine benchmark</sub><br>
+  <sub><a href="https://github.com/ignaciofuertecarrasco/TurboAI">CFD</a> · <a href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">viscous work</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">surrogates</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-shape-ml">shape ML</a> · <b>damage</b> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent">agent</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-thermomech">CAD → FEA → CAM</a> · <a href="https://github.com/ignaciofuertecarrasco/cax-components">components</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-incidence">incidence</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">neural operator</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-multifidelity">multi-fidelity</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent-eval">agent evaluation</a></sub>
 </p>
 <!-- header:end -->
 
@@ -47,7 +47,9 @@ of the blade at exit Mach 0.9: 48 RANS simulations with the [TurboAI](https://gi
 
 * The **pressure side** tolerates defects almost everywhere (< 0.15 % points of loss).
 * On the **rear suction side**, where the flow is already close to sonic, a bump triggers a supersonic pocket
-  closed by a shock: the loss rises from 4.80 % to 6.50 % (+35 %) for a 0.4 mm bump.
+  closed by a shock: the loss rises from 4.80 % to 6.50 % (+35 %) for a 0.4 mm bump. The map uses the coarse
+  mesh of the data sets; six defects repeated on the fine mesh give the same loss rise for the two largest
+  (1.70 against 1.66 points, 0.54 against 0.51), so the map is a property of the blade and not of the mesh.
 * The response is strongly non-linear: a bump and a dent at the same place do not give opposite effects, and
   a linear (adjoint-like) sensitivity does not correlate with the CFD (r ≈ -0.14).
 
@@ -120,6 +122,8 @@ the surface length; amplitude as a fraction of the axial chord (0.006 × 67.5 mm
 | 8 | [cax-components](https://github.com/ignaciofuertecarrasco/cax-components) | CFD, FEA and a differentiable surrogate as Tesseract components |
 | 9 | [vane-incidence](https://github.com/ignaciofuertecarrasco/vane-incidence) | What ±20° of off-design incidence does to loss, heat transfer and metal temperature |
 | 10 | [turboai-neural-operator](https://github.com/ignaciofuertecarrasco/turboai-neural-operator) | Can a neural operator learn the whole flow field from the blade geometry alone? |
+| 11 | [turboai-multifidelity](https://github.com/ignaciofuertecarrasco/turboai-multifidelity) | Many coarse-mesh runs and a few fine-mesh runs: how few fine runs are enough? |
+| 12 | [turboai-agent-eval](https://github.com/ignaciofuertecarrasco/turboai-agent-eval) | How well do small local LLMs use simulation tools, and what does a harness add? |
 
 Overview page: https://ignaciofuertecarrasco.github.io/cax-portfolio/
 
